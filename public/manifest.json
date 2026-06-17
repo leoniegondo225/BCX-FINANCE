@@ -4,10 +4,11 @@
   "description": "Gérez vos finances simplement, même sans internet.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f9ff",
+  "background_color": "#0d1b2a",
   "theme_color": "#0d1b2a",
   "orientation": "portrait",
   "lang": "fr",
+  "splash_pages": null,
   "icons": [
     {
       "src": "/icon-192.png",

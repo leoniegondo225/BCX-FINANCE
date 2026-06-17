@@ -1,15 +1,7 @@
 /*
   ============================================================
   FICHIER : app/layout.js
-  À QUOI ÇA SERT ?
-
-  Le "moule" commun à toutes les pages. On y définit :
-  - La langue (français)
-  - Le titre et la description du site
-  - Les polices (Montserrat + Inter, incluses localement)
-  - Les balises PWA : manifest, couleur de thème, icône Apple
-    → ces balises permettent au site d'être installé comme
-      une vraie application sur Android et iPhone
+  Moule commun à toutes les pages + SplashScreen animé
   ============================================================
 */
 
@@ -22,23 +14,32 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "./globals.css";
+import SplashScreen from "@/components/SplashScreen";
 
 export const metadata = {
   title: "BCX Finance - Espace Marchand",
   description:
     "BCX Finance aide les PME à gérer leurs finances simplement, même sans internet.",
   manifest: "/manifest.json",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "default",
-    title: "BCX Finance",
+  icons: {
+    icon:  [
+      { url: "/favicon.ico",      sizes: "32x32",  type: "image/x-icon" },
+      { url: "/favicon-32.png",   sizes: "32x32",  type: "image/png"    },
+      { url: "/icon-192.png",     sizes: "192x192",type: "image/png"    },
+    ],
+    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+    shortcut: "/favicon.ico",
   },
-  formatDetection: { telephone: false },
+  appleWebApp: {
+    capable:         true,
+    statusBarStyle:  "black-translucent",
+    title:           "BCX Finance",
+  },
 };
 
 export const viewport = {
-  themeColor: "#0d1b2a",
-  width: "device-width",
+  themeColor:   "#0d1b2a",
+  width:        "device-width",
   initialScale: 1,
   maximumScale: 1,
 };
@@ -47,14 +48,17 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr">
       <head>
-        {/* Lien vers le manifest PWA */}
-        <link rel="manifest" href="/manifest.json" />
-        {/* Icône pour iPhone (Apple Touch Icon) */}
+        <link rel="manifest"         href="/manifest.json" />
+        <link rel="icon"             href="/favicon.ico" sizes="32x32" />
+        <link rel="icon"             href="/icon-192.png" sizes="192x192" type="image/png" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
-        {/* Couleur de la barre de statut sur mobile */}
-        <meta name="theme-color" content="#0d1b2a" />
+        <meta name="theme-color"     content="#0d1b2a" />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {/* Splash screen animé — s'affiche à chaque chargement de page */}
+        <SplashScreen />
+        {children}
+      </body>
     </html>
   );
 }

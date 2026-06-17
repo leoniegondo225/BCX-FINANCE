@@ -3,12 +3,14 @@
 import { useEffect, useState } from "react";
 import { AlertTriangle, Plus, Minus, X, Package } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import Toast, { useToast } from "@/components/Toast";
 import Card from "@/components/Card";
 import { getStocks, updateStock, addStock } from "@/lib/localStore";
 
 function fmt(n) { return new Intl.NumberFormat("fr-FR").format(n); }
 
 export default function PageStocks() {
+  const { toast, showToast } = useToast();
   const [stocks, setStocks]     = useState([]);
   const [filtre, setFiltre]     = useState("tout");
   const [showForm, setShowForm] = useState(false);
@@ -26,6 +28,7 @@ export default function PageStocks() {
   function handleDelta(id, delta) {
     const updated = updateStock(id, delta);
     setStocks(updated);
+    showToast(delta > 0 ? "✅ Stock augmenté" : "✅ Stock diminué", "info", 1500);
   }
 
   function handleSubmit(e) {
@@ -41,6 +44,7 @@ export default function PageStocks() {
     setForm({ nom:"", categorie:"", quantite:"", seuilAlerte:"", prixAchat:"", prixVente:"" });
     setShowForm(false);
     charger();
+    showToast("✅ Article \"" + form.nom + "\" ajouté au stock !", "success");
   }
 
   return (
@@ -168,6 +172,7 @@ export default function PageStocks() {
           <Plus size={26} />
         </button>
       </div>
+      <Toast toast={toast}/>
     </AppShell>
   );
 }

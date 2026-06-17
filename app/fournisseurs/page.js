@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Phone, MapPin, Plus, X, ChevronDown, ChevronUp } from "lucide-react";
+import Toast, { useToast } from "@/components/Toast";
 import AppShell from "@/components/AppShell";
 import Card from "@/components/Card";
 import Badge from "@/components/Badge";
@@ -10,6 +11,7 @@ import { getFournisseurs, addFournisseur, ajouterCommandeFournisseur } from "@/l
 function fmt(n) { return new Intl.NumberFormat("fr-FR").format(n); }
 
 export default function PageFournisseurs() {
+  const { toast, showToast } = useToast();
   const [fournisseurs, setFourns] = useState([]);
   const [ouvert, setOuvert]       = useState(null);
   const [showForm, setShowForm]   = useState(false);
@@ -28,6 +30,7 @@ export default function PageFournisseurs() {
     setForm({ nom:"", contact:"", ville:"", categorie:"" });
     setShowForm(false);
     charger();
+    showToast("✅ Fournisseur \"" + form.nom + "\" ajouté !", "success");
   }
 
   function handleCommande(e, fId) {
@@ -37,6 +40,7 @@ export default function PageFournisseurs() {
     setCmdForm({ montant:"", statut:"en_attente" });
     setShowCmd(null);
     charger();
+    showToast("✅ Commande enregistrée !", "success");
   }
 
   return (
@@ -190,6 +194,7 @@ export default function PageFournisseurs() {
           <Plus size={26} />
         </button>
       </div>
+      <Toast toast={toast}/>
     </AppShell>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ArrowDownRight, Lock, Plus, Sun } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import Toast, { useToast } from "@/components/Toast";
 import Card from "@/components/Card";
 import { transactions as mockTx } from "@/lib/mock-data";
 import { getStoredTransactions, getCaisseAujourdhui, fermerCaisse } from "@/lib/localStore";
@@ -11,6 +12,7 @@ import { getStoredTransactions, getCaisseAujourdhui, fermerCaisse } from "@/lib/
 function fmt(n) { return new Intl.NumberFormat("fr-FR").format(Math.abs(n)); }
 
 export default function PageCaisse() {
+  const { toast, showToast } = useToast();
   const [caisse, setCaisse]     = useState(null);
   const [ferme, setFerme]       = useState(false);
   const [historique, setHisto]  = useState([]);
@@ -38,6 +40,7 @@ export default function PageCaisse() {
     if (!caisse) return;
     fermerCaisse(caisse);
     setFerme(true);
+    showToast("✅ Caisse fermée et bilan enregistré !", "success");
   }
 
   if (!caisse) return null;
@@ -170,6 +173,7 @@ export default function PageCaisse() {
         )}
 
       </div>
+      <Toast toast={toast}/>
     </AppShell>
   );
 }
