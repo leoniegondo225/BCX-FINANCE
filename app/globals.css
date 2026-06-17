@@ -1,109 +1,159 @@
 /*
   ============================================================
-  FICHIER : globals.css
-  À QUOI ÇA SERT ?
-  C'est ici qu'on définit "l'identité visuelle" de tout le site :
-  - les couleurs de la marque BCX Finance (bleu nuit + or)
-  - les polices (Montserrat pour les titres, Inter pour le texte)
-  - les arrondis, les espacements, les animations
-
-  Une fois définies ici, on peut les utiliser PARTOUT dans le
-  code avec des classes Tailwind comme :
-    bg-primary, text-secondary, rounded-card, font-display...
-
-  Tailwind v4 utilise le bloc "@theme" pour déclarer ces valeurs
-  (pas besoin de fichier tailwind.config.js séparé).
+  FICHIER : globals.css — BCX Finance Design System complet
+  Inclut : couleurs app, dark mode site vitrine, animations
   ============================================================
 */
 
 @import "tailwindcss";
 
 /* ---------------------------------------------------------
-   1. POLICES DE CARACTERES
-   Montserrat (titres) et Inter (texte) sont importees
-   localement via @fontsource dans app/layout.js (fichiers
-   inclus dans le projet, donc disponibles meme hors-ligne
-   et sans connexion internet au moment de la construction
-   du site).
+   POLICES via @fontsource (chargées dans layout.js)
 --------------------------------------------------------- */
 
 /* ---------------------------------------------------------
-   2. PALETTE DE COULEURS BCX FINANCE
-   - "primary"   = Bleu Nuit (#0D1B2A) -> boutons, header,
-                    cartes "héro"
-   - "secondary" = Or (#D4AF37) -> succès, prestige, accents
-   - "surface"   = fond général de l'application
+   PALETTE BCX FINANCE — App Dashboard
 --------------------------------------------------------- */
 @theme {
-  /* Couleurs principales de la marque */
-  --color-primary: #0d1b2a;          /* Bleu nuit - boutons, header, cartes héro */
-  --color-primary-light: #1c3148;     /* Bleu nuit plus clair (hover) */
-  --color-on-primary: #ffffff;        /* Texte sur fond bleu nuit */
-
-  --color-secondary: #d4af37;         /* Or - badges, succès, accents premium */
-  --color-secondary-light: #fed65b;   /* Or clair - fonds de badges */
-  --color-on-secondary: #2b2300;      /* Texte sur fond or */
-
-  /* Couleurs de fond de l'application */
-  --color-background: #f6f9ff;        /* Fond général (bleu très pâle) */
-  --color-surface: #ffffff;           /* Fond des cartes */
-  --color-surface-soft: #eff4fb;      /* Fond légèrement teinté (sections) */
-  --color-surface-strong: #e4e9f0;    /* Fond un peu plus marqué (séparateurs) */
-
-  /* Couleurs de texte */
-  --color-on-surface: #171c21;        /* Texte principal (presque noir) */
-  --color-on-surface-soft: #44474c;   /* Texte secondaire (gris) */
-  --color-outline: #74777d;           /* Bordures, icônes discrètes */
-  --color-outline-soft: #c4c6cc;      /* Bordures très légères */
-
-  /* Couleurs de statut financier */
-  --color-success: #1b8a5a;           /* Revenus, montants positifs (vert) */
-  --color-success-bg: #e3f6ee;        /* Fond pour badge vert */
-  --color-danger: #ba1a1a;            /* Dépenses, montants négatifs (rouge) */
-  --color-danger-bg: #fdeaea;         /* Fond pour badge rouge */
-  --color-warning: #b8860b;           /* Alertes, "en attente" */
-  --color-warning-bg: #fff4dd;        /* Fond pour badge orange */
-  --color-info: #2563eb;              /* Informations (bleu) */
-  --color-info-bg: #e8f0fe;           /* Fond pour badge bleu */
-
-  /* Polices (importees localement via @fontsource dans layout.js) */
-  --font-display: "Montserrat", sans-serif; /* Titres et gros chiffres */
-  --font-body: "Inter", sans-serif;         /* Texte courant */
-
-  /* Arrondis utilisés partout sur le site */
-  --radius-button: 0.75rem;   /* 12px - boutons, champs de formulaire */
-  --radius-card: 1.25rem;     /* 20px - cartes */
-  --radius-card-lg: 1.5rem;   /* 24px - grandes cartes (héro) */
-  --radius-pill: 9999px;      /* badges, puces de statut */
-
-  /* Ombres douces, teintées de bleu nuit (effet "premium") */
+  --color-primary: #0d1b2a;
+  --color-primary-light: #1c3148;
+  --color-on-primary: #ffffff;
+  --color-secondary: #d4af37;
+  --color-secondary-light: #fed65b;
+  --color-on-secondary: #2b2300;
+  --color-background: #f6f9ff;
+  --color-surface: #ffffff;
+  --color-surface-soft: #eff4fb;
+  --color-surface-strong: #e4e9f0;
+  --color-on-surface: #171c21;
+  --color-on-surface-soft: #44474c;
+  --color-outline: #74777d;
+  --color-outline-soft: #c4c6cc;
+  --color-success: #1b8a5a;
+  --color-success-bg: #e3f6ee;
+  --color-danger: #ba1a1a;
+  --color-danger-bg: #fdeaea;
+  --color-warning: #b8860b;
+  --color-warning-bg: #fff4dd;
+  --color-info: #2563eb;
+  --color-info-bg: #e8f0fe;
+  --font-display: "Montserrat", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --radius-button: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-card-lg: 1.5rem;
+  --radius-pill: 9999px;
   --shadow-soft: 0 4px 20px rgba(13, 27, 42, 0.08);
   --shadow-card: 0 8px 30px rgba(13, 27, 42, 0.1);
 }
 
 /* ---------------------------------------------------------
-   3. STYLES DE BASE DU SITE
+   THÈME SITE VITRINE — LIGHT MODE (défaut)
+   Variables utilisées sur le site landing
 --------------------------------------------------------- */
-html,
-body {
+:root,
+[data-theme="light"] {
+  --lp-bg:           #ffffff;
+  --lp-bg2:          #f8faff;
+  --lp-bg3:          #f0f4fd;
+  --lp-surface:      #ffffff;
+  --lp-border:       #e2e8f0;
+  --lp-text:         #0d1b2a;
+  --lp-text2:        #44474c;
+  --lp-text3:        #74777d;
+  --lp-gold:         #d4af37;
+  --lp-gold-light:   #fed65b;
+  --lp-gold-bg:      #fff8e1;
+  --lp-navy:         #0d1b2a;
+  --lp-navy-light:   #1c3148;
+  --lp-shadow:       0 4px 24px rgba(13,27,42,0.08);
+  --lp-shadow-lg:    0 12px 48px rgba(13,27,42,0.14);
+}
+
+/* ---------------------------------------------------------
+   THÈME SITE VITRINE — DARK MODE
+--------------------------------------------------------- */
+[data-theme="dark"] {
+  --lp-bg:           #0a0e1a;
+  --lp-bg2:          #0f1528;
+  --lp-bg3:          #141b30;
+  --lp-surface:      #1a2238;
+  --lp-border:       #2a3652;
+  --lp-text:         #f0f4ff;
+  --lp-text2:        #a8b4d0;
+  --lp-text3:        #6b7a9a;
+  --lp-gold:         #d4af37;
+  --lp-gold-light:   #fed65b;
+  --lp-gold-bg:      #2a2200;
+  --lp-navy:         #0d1b2a;
+  --lp-navy-light:   #1c3148;
+  --lp-shadow:       0 4px 24px rgba(0,0,0,0.4);
+  --lp-shadow-lg:    0 12px 48px rgba(0,0,0,0.6);
+}
+
+/* ---------------------------------------------------------
+   BASE
+--------------------------------------------------------- */
+html, body {
   background: var(--color-background);
   color: var(--color-on-surface);
   font-family: var(--font-body);
   -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
 }
 
-/* Les titres utilisent toujours la police "display" (Montserrat) */
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
   font-family: var(--font-display);
 }
 
 /* ---------------------------------------------------------
-   4. PETIT EFFET "VERRE" (glassmorphism)
-   Utilisé sur les cartes flottantes pour un look moderne.
-   Classe à utiliser : className="glass"
+   ANIMATIONS
+--------------------------------------------------------- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+.fade-in { animation: fadeInUp 0.5s ease-out both; }
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0);      }
+}
+.fade-in-left { animation: fadeInLeft 0.6s ease-out both; }
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+.fade-in-right { animation: fadeInRight 0.6s ease-out both; }
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+.pulse-soft { animation: pulseSoft 2s ease-in-out infinite; }
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-8px); }
+}
+.float { animation: floatY 3s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--lp-gold) 25%, var(--lp-gold-light) 50%, var(--lp-gold) 75%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ---------------------------------------------------------
+   UTILITAIRES LANDING PAGE
 --------------------------------------------------------- */
 .glass {
   background: rgba(255, 255, 255, 0.75);
@@ -111,57 +161,32 @@ h4 {
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* ---------------------------------------------------------
-   5. ANIMATION D'APPARITION DOUCE
-   Classe à utiliser : className="fade-in"
---------------------------------------------------------- */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+[data-theme="dark"] .glass {
+  background: rgba(26, 34, 56, 0.75);
 }
 
-.fade-in {
-  animation: fadeInUp 0.5s ease-out both;
+.glass-dark {
+  background: rgba(13, 27, 42, 0.80);
+  backdrop-filter: blur(12px);
 }
 
-/* ---------------------------------------------------------
-   6. ANIMATION DE PULSATION (pour le badge "Hors ligne")
---------------------------------------------------------- */
-@keyframes pulseSoft {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.pulse-soft {
-  animation: pulseSoft 2s ease-in-out infinite;
-}
-
-/* ---------------------------------------------------------
-   7. BARRE DE DÉFILEMENT FINE (pour les listes longues)
---------------------------------------------------------- */
-.scrollbar-thin::-webkit-scrollbar {
-  width: 6px;
-}
-
+.scrollbar-thin::-webkit-scrollbar       { width: 6px; }
 .scrollbar-thin::-webkit-scrollbar-thumb {
   background: var(--color-outline-soft);
   border-radius: var(--radius-pill);
 }
 
-/* ---------------------------------------------------------
-   8. ZONE SÛRE EN BAS D'ÉCRAN (téléphones avec encoche)
---------------------------------------------------------- */
-.safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom);
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Bouton doré dégradé */
+.btn-gold {
+  background: linear-gradient(135deg, #d4af37 0%, #fed65b 50%, #d4af37 100%);
+  color: #0d1b2a;
+  font-weight: 700;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212,175,55,0.4);
+}
+.btn-gold:active { transform: scale(0.97); }

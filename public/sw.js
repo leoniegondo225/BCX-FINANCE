@@ -1,1 +1,93 @@
-if(!self.define){let e,i={};const a=(a,t)=>(a=new URL(a+".js",t).href,i[a]||new Promise(i=>{if("document"in self){const e=document.createElement("script");e.src=a,e.onload=i,document.head.appendChild(e)}else e=a,importScripts(a),i()}).then(()=>{let e=i[a];if(!e)throw new Error(`Module ${a} didn’t register its module`);return e}));self.define=(t,n)=>{const r=e||("document"in self?document.currentScript.src:"")||location.href;if(i[r])return;let c={};const s=e=>a(e,r),o={module:{uri:r},exports:c,require:s};i[r]=Promise.all(t.map(e=>o[e]||s(e))).then(e=>(n(...e),c))}}define(["./workbox-f8dc152a"],function(e){"use strict";importScripts(),self.skipWaiting(),e.clientsClaim(),e.precacheAndRoute([{url:"/_next/static/EqnB0fDnV75OY4GN0Z4aa/_buildManifest.js",revision:"097fbc692ce2a8e54409603f63eb7433"},{url:"/_next/static/EqnB0fDnV75OY4GN0Z4aa/_ssgManifest.js",revision:"b6652df95db52feb4daf4eca35380933"},{url:"/_next/static/chunks/158.334249193d01e64c.js",revision:"334249193d01e64c"},{url:"/_next/static/chunks/247-9ec7428705445c4c.js",revision:"9ec7428705445c4c"},{url:"/_next/static/chunks/262-ff3465cf2c58b565.js",revision:"ff3465cf2c58b565"},{url:"/_next/static/chunks/354-fc72d439c4505374.js",revision:"fc72d439c4505374"},{url:"/_next/static/chunks/691.167afd222d3d428a.js",revision:"167afd222d3d428a"},{url:"/_next/static/chunks/777-ba55bebb4b346844.js",revision:"ba55bebb4b346844"},{url:"/_next/static/chunks/app/_global-error/page-cacc1f74721c1e18.js",revision:"cacc1f74721c1e18"},{url:"/_next/static/chunks/app/_not-found/page-3dd4efda952cca2f.js",revision:"3dd4efda952cca2f"},{url:"/_next/static/chunks/app/alertes/page-aa6ca0c8dfac8bac.js",revision:"aa6ca0c8dfac8bac"},{url:"/_next/static/chunks/app/caisse/page-386880c9e1689653.js",revision:"386880c9e1689653"},{url:"/_next/static/chunks/app/credits/page-eb345e4eabe7a027.js",revision:"eb345e4eabe7a027"},{url:"/_next/static/chunks/app/documents/page-0c149342ec6559de.js",revision:"0c149342ec6559de"},{url:"/_next/static/chunks/app/fournisseurs/page-29d50242990b3fe4.js",revision:"29d50242990b3fe4"},{url:"/_next/static/chunks/app/layout-8743049244e15863.js",revision:"8743049244e15863"},{url:"/_next/static/chunks/app/nouvelle-operation/page-53b0e17db1875c04.js",revision:"53b0e17db1875c04"},{url:"/_next/static/chunks/app/onboarding/page-382edea9714976b1.js",revision:"382edea9714976b1"},{url:"/_next/static/chunks/app/page-49abaf27ce05b58e.js",revision:"49abaf27ce05b58e"},{url:"/_next/static/chunks/app/profil/page-6ae2aaea4e39e98c.js",revision:"6ae2aaea4e39e98c"},{url:"/_next/static/chunks/app/rapports/page-17ed7ac5034cf31c.js",revision:"17ed7ac5034cf31c"},{url:"/_next/static/chunks/app/rentabilite/page-39b0d9fd29990ae2.js",revision:"39b0d9fd29990ae2"},{url:"/_next/static/chunks/app/score-credit/page-2d526478fe7906b9.js",revision:"2d526478fe7906b9"},{url:"/_next/static/chunks/app/stocks/page-8a01e5d16ffe07f0.js",revision:"8a01e5d16ffe07f0"},{url:"/_next/static/chunks/app/transactions/page-d9aba7c35afa035e.js",revision:"d9aba7c35afa035e"},{url:"/_next/static/chunks/f1e25855-dcabf8fea285c685.js",revision:"dcabf8fea285c685"},{url:"/_next/static/chunks/framework-5c1810a48a2cbdad.js",revision:"5c1810a48a2cbdad"},{url:"/_next/static/chunks/main-7db6f0bf2fc94cfe.js",revision:"7db6f0bf2fc94cfe"},{url:"/_next/static/chunks/main-app-f8f1f277b0cbcfc3.js",revision:"f8f1f277b0cbcfc3"},{url:"/_next/static/chunks/next/dist/client/components/builtin/app-error-cacc1f74721c1e18.js",revision:"cacc1f74721c1e18"},{url:"/_next/static/chunks/next/dist/client/components/builtin/forbidden-cacc1f74721c1e18.js",revision:"cacc1f74721c1e18"},{url:"/_next/static/chunks/next/dist/client/components/builtin/global-error-060b7c549813e630.js",revision:"060b7c549813e630"},{url:"/_next/static/chunks/next/dist/client/components/builtin/not-found-cacc1f74721c1e18.js",revision:"cacc1f74721c1e18"},{url:"/_next/static/chunks/next/dist/client/components/builtin/unauthorized-cacc1f74721c1e18.js",revision:"cacc1f74721c1e18"},{url:"/_next/static/chunks/polyfills-42372ed130431b0a.js",revision:"846118c33b2c0e922d7b3a7676f81f6f"},{url:"/_next/static/chunks/webpack-8b8dde4da75da3e8.js",revision:"8b8dde4da75da3e8"},{url:"/_next/static/css/19431971a0a723b8.css",revision:"19431971a0a723b8"},{url:"/_next/static/css/1af0a6bf71dedc24.css",revision:"1af0a6bf71dedc24"},{url:"/_next/static/media/inter-cyrillic-400-normal.372704ff.woff2",revision:"372704ff"},{url:"/_next/static/media/inter-cyrillic-400-normal.a6b6ef6f.woff",revision:"a6b6ef6f"},{url:"/_next/static/media/inter-cyrillic-500-normal.7c15bba8.woff2",revision:"7c15bba8"},{url:"/_next/static/media/inter-cyrillic-500-normal.b9f8c929.woff",revision:"b9f8c929"},{url:"/_next/static/media/inter-cyrillic-600-normal.2f42892a.woff2",revision:"2f42892a"},{url:"/_next/static/media/inter-cyrillic-600-normal.c3987adc.woff",revision:"c3987adc"},{url:"/_next/static/media/inter-cyrillic-700-normal.93eba3c3.woff",revision:"93eba3c3"},{url:"/_next/static/media/inter-cyrillic-700-normal.e9e5b2dc.woff2",revision:"e9e5b2dc"},{url:"/_next/static/media/inter-cyrillic-ext-400-normal.2a31c04b.woff",revision:"2a31c04b"},{url:"/_next/static/media/inter-cyrillic-ext-400-normal.f572b170.woff2",revision:"f572b170"},{url:"/_next/static/media/inter-cyrillic-ext-500-normal.5a6bb1da.woff",revision:"5a6bb1da"},{url:"/_next/static/media/inter-cyrillic-ext-500-normal.fe0d9b14.woff2",revision:"fe0d9b14"},{url:"/_next/static/media/inter-cyrillic-ext-600-normal.ecbdecad.woff",revision:"ecbdecad"},{url:"/_next/static/media/inter-cyrillic-ext-600-normal.f7b3c15b.woff2",revision:"f7b3c15b"},{url:"/_next/static/media/inter-cyrillic-ext-700-normal.4b4022a6.woff",revision:"4b4022a6"},{url:"/_next/static/media/inter-cyrillic-ext-700-normal.74b516d2.woff2",revision:"74b516d2"},{url:"/_next/static/media/inter-greek-400-normal.cc58c11b.woff",revision:"cc58c11b"},{url:"/_next/static/media/inter-greek-400-normal.d7020e3c.woff2",revision:"d7020e3c"},{url:"/_next/static/media/inter-greek-500-normal.d9a33207.woff",revision:"d9a33207"},{url:"/_next/static/media/inter-greek-500-normal.f41f43db.woff2",revision:"f41f43db"},{url:"/_next/static/media/inter-greek-600-normal.4ec0c1c1.woff",revision:"4ec0c1c1"},{url:"/_next/static/media/inter-greek-600-normal.cc532937.woff2",revision:"cc532937"},{url:"/_next/static/media/inter-greek-700-normal.5ec6c758.woff",revision:"5ec6c758"},{url:"/_next/static/media/inter-greek-700-normal.97f0eeeb.woff2",revision:"97f0eeeb"},{url:"/_next/static/media/inter-greek-ext-400-normal.4ce1df5d.woff2",revision:"4ce1df5d"},{url:"/_next/static/media/inter-greek-ext-400-normal.88ede1ea.woff",revision:"88ede1ea"},{url:"/_next/static/media/inter-greek-ext-500-normal.7a4aa726.woff",revision:"7a4aa726"},{url:"/_next/static/media/inter-greek-ext-500-normal.cbd51e2d.woff2",revision:"cbd51e2d"},{url:"/_next/static/media/inter-greek-ext-600-normal.089a95ee.woff",revision:"089a95ee"},{url:"/_next/static/media/inter-greek-ext-600-normal.1f33d317.woff2",revision:"1f33d317"},{url:"/_next/static/media/inter-greek-ext-700-normal.31f1075d.woff",revision:"31f1075d"},{url:"/_next/static/media/inter-greek-ext-700-normal.827cd618.woff2",revision:"827cd618"},{url:"/_next/static/media/inter-latin-400-normal.2c7a775c.woff",revision:"2c7a775c"},{url:"/_next/static/media/inter-latin-400-normal.ef6d3f52.woff2",revision:"ef6d3f52"},{url:"/_next/static/media/inter-latin-500-normal.b7b43ace.woff2",revision:"b7b43ace"},{url:"/_next/static/media/inter-latin-500-normal.cb4c8ceb.woff",revision:"cb4c8ceb"},{url:"/_next/static/media/inter-latin-600-normal.8fb1a964.woff2",revision:"8fb1a964"},{url:"/_next/static/media/inter-latin-600-normal.ce0f5f43.woff",revision:"ce0f5f43"},{url:"/_next/static/media/inter-latin-700-normal.953b7aa5.woff2",revision:"953b7aa5"},{url:"/_next/static/media/inter-latin-700-normal.9c21d4dc.woff",revision:"9c21d4dc"},{url:"/_next/static/media/inter-latin-ext-400-normal.32a25442.woff2",revision:"32a25442"},{url:"/_next/static/media/inter-latin-ext-400-normal.4edcaace.woff",revision:"4edcaace"},{url:"/_next/static/media/inter-latin-ext-500-normal.a19a84a6.woff",revision:"a19a84a6"},{url:"/_next/static/media/inter-latin-ext-500-normal.d9b491de.woff2",revision:"d9b491de"},{url:"/_next/static/media/inter-latin-ext-600-normal.38b075d8.woff2",revision:"38b075d8"},{url:"/_next/static/media/inter-latin-ext-600-normal.49faa47a.woff",revision:"49faa47a"},{url:"/_next/static/media/inter-latin-ext-700-normal.93534b50.woff",revision:"93534b50"},{url:"/_next/static/media/inter-latin-ext-700-normal.b63daa1a.woff2",revision:"b63daa1a"},{url:"/_next/static/media/inter-vietnamese-400-normal.a9dd2faf.woff",revision:"a9dd2faf"},{url:"/_next/static/media/inter-vietnamese-400-normal.de4fc44f.woff2",revision:"de4fc44f"},{url:"/_next/static/media/inter-vietnamese-500-normal.7c0a695f.woff2",revision:"7c0a695f"},{url:"/_next/static/media/inter-vietnamese-500-normal.a3a73b95.woff",revision:"a3a73b95"},{url:"/_next/static/media/inter-vietnamese-600-normal.9d518599.woff2",revision:"9d518599"},{url:"/_next/static/media/inter-vietnamese-600-normal.c5ce3fcb.woff",revision:"c5ce3fcb"},{url:"/_next/static/media/inter-vietnamese-700-normal.bc68b199.woff",revision:"bc68b199"},{url:"/_next/static/media/inter-vietnamese-700-normal.faf12809.woff2",revision:"faf12809"},{url:"/_next/static/media/montserrat-cyrillic-500-normal.62762370.woff2",revision:"62762370"},{url:"/_next/static/media/montserrat-cyrillic-500-normal.c73bf1ca.woff",revision:"c73bf1ca"},{url:"/_next/static/media/montserrat-cyrillic-600-normal.98fb3e59.woff",revision:"98fb3e59"},{url:"/_next/static/media/montserrat-cyrillic-600-normal.d3069cad.woff2",revision:"d3069cad"},{url:"/_next/static/media/montserrat-cyrillic-700-normal.2d6be11c.woff2",revision:"2d6be11c"},{url:"/_next/static/media/montserrat-cyrillic-700-normal.f9fe8e4a.woff",revision:"f9fe8e4a"},{url:"/_next/static/media/montserrat-cyrillic-800-normal.728ecd06.woff",revision:"728ecd06"},{url:"/_next/static/media/montserrat-cyrillic-800-normal.ffc85bb1.woff2",revision:"ffc85bb1"},{url:"/_next/static/media/montserrat-cyrillic-ext-500-normal.399f084d.woff",revision:"399f084d"},{url:"/_next/static/media/montserrat-cyrillic-ext-500-normal.b7b8b783.woff2",revision:"b7b8b783"},{url:"/_next/static/media/montserrat-cyrillic-ext-600-normal.92cd22e6.woff2",revision:"92cd22e6"},{url:"/_next/static/media/montserrat-cyrillic-ext-600-normal.9c0bebef.woff",revision:"9c0bebef"},{url:"/_next/static/media/montserrat-cyrillic-ext-700-normal.1735653d.woff",revision:"1735653d"},{url:"/_next/static/media/montserrat-cyrillic-ext-700-normal.9a0933ae.woff2",revision:"9a0933ae"},{url:"/_next/static/media/montserrat-cyrillic-ext-800-normal.622429c0.woff2",revision:"622429c0"},{url:"/_next/static/media/montserrat-cyrillic-ext-800-normal.e6e0d8d0.woff",revision:"e6e0d8d0"},{url:"/_next/static/media/montserrat-latin-500-normal.3061f5b6.woff2",revision:"3061f5b6"},{url:"/_next/static/media/montserrat-latin-500-normal.3ee24d9e.woff",revision:"3ee24d9e"},{url:"/_next/static/media/montserrat-latin-600-normal.606cdd76.woff2",revision:"606cdd76"},{url:"/_next/static/media/montserrat-latin-600-normal.c09c0d0f.woff",revision:"c09c0d0f"},{url:"/_next/static/media/montserrat-latin-700-normal.0fb9f227.woff",revision:"0fb9f227"},{url:"/_next/static/media/montserrat-latin-700-normal.d4df281b.woff2",revision:"d4df281b"},{url:"/_next/static/media/montserrat-latin-800-normal.03b5c539.woff",revision:"03b5c539"},{url:"/_next/static/media/montserrat-latin-800-normal.cb2a73f0.woff2",revision:"cb2a73f0"},{url:"/_next/static/media/montserrat-latin-ext-500-normal.7c2e9979.woff",revision:"7c2e9979"},{url:"/_next/static/media/montserrat-latin-ext-500-normal.f6b4c97c.woff2",revision:"f6b4c97c"},{url:"/_next/static/media/montserrat-latin-ext-600-normal.72035b0b.woff",revision:"72035b0b"},{url:"/_next/static/media/montserrat-latin-ext-600-normal.c292a5a2.woff2",revision:"c292a5a2"},{url:"/_next/static/media/montserrat-latin-ext-700-normal.46ca5ace.woff",revision:"46ca5ace"},{url:"/_next/static/media/montserrat-latin-ext-700-normal.b59af5d2.woff2",revision:"b59af5d2"},{url:"/_next/static/media/montserrat-latin-ext-800-normal.9a203bee.woff",revision:"9a203bee"},{url:"/_next/static/media/montserrat-latin-ext-800-normal.b743ada6.woff2",revision:"b743ada6"},{url:"/_next/static/media/montserrat-vietnamese-500-normal.9a40abcb.woff2",revision:"9a40abcb"},{url:"/_next/static/media/montserrat-vietnamese-500-normal.dbb714a4.woff",revision:"dbb714a4"},{url:"/_next/static/media/montserrat-vietnamese-600-normal.070ee1f9.woff2",revision:"070ee1f9"},{url:"/_next/static/media/montserrat-vietnamese-600-normal.a50007be.woff",revision:"a50007be"},{url:"/_next/static/media/montserrat-vietnamese-700-normal.1c2902f3.woff",revision:"1c2902f3"},{url:"/_next/static/media/montserrat-vietnamese-700-normal.cb8aa19d.woff2",revision:"cb8aa19d"},{url:"/_next/static/media/montserrat-vietnamese-800-normal.26be96a4.woff",revision:"26be96a4"},{url:"/_next/static/media/montserrat-vietnamese-800-normal.5d0e1261.woff2",revision:"5d0e1261"},{url:"/favicon-32.png",revision:"fc1cc8767094d93c4f4d9a2ac843c6d3"},{url:"/favicon.ico",revision:"fc1cc8767094d93c4f4d9a2ac843c6d3"},{url:"/icon-192.png",revision:"3b5f2eb5ea8d109413802c47731777ca"},{url:"/icon-512.png",revision:"81ff59860d94bbc8a66b3cd4bc01ed90"},{url:"/logo.svg",revision:"e989a8e2ba76d5f5294f867cd2c516fa"},{url:"/manifest.json",revision:"0132aefde3cd136d4db4d36025f837f2"},{url:"/swe-worker-5c72df51bb1f6ee0.js",revision:"76fdd3369f623a3edcf74ce2200bfdd0"}],{ignoreURLParametersMatching:[/^utm_/,/^fbclid$/]}),e.cleanupOutdatedCaches(),e.registerRoute("/",new e.NetworkFirst({cacheName:"start-url",plugins:[{cacheWillUpdate:async({response:e})=>e&&"opaqueredirect"===e.type?new Response(e.body,{status:200,statusText:"OK",headers:e.headers}):e}]}),"GET"),e.registerRoute(/^https?.*/,new e.NetworkFirst({cacheName:"bcx-finance-v1",networkTimeoutSeconds:10,plugins:[new e.ExpirationPlugin({maxEntries:200,maxAgeSeconds:604800})]}),"GET"),self.__WB_DISABLE_DEV_LOGS=!0});
+/**
+ * Copyright 2018 Google Inc. All Rights Reserved.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// If the loader is already loaded, just stop.
+if (!self.define) {
+  let registry = {};
+
+  // Used for `eval` and `importScripts` where we can't get script URL by other means.
+  // In both cases, it's safe to use a global var because those functions are synchronous.
+  let nextDefineUri;
+
+  const singleRequire = (uri, parentUri) => {
+    uri = new URL(uri + ".js", parentUri).href;
+    return registry[uri] || (
+      
+        new Promise(resolve => {
+          if ("document" in self) {
+            const script = document.createElement("script");
+            script.src = uri;
+            script.onload = resolve;
+            document.head.appendChild(script);
+          } else {
+            nextDefineUri = uri;
+            importScripts(uri);
+            resolve();
+          }
+        })
+      
+      .then(() => {
+        let promise = registry[uri];
+        if (!promise) {
+          throw new Error(`Module ${uri} didn’t register its module`);
+        }
+        return promise;
+      })
+    );
+  };
+
+  self.define = (depsNames, factory) => {
+    const uri = nextDefineUri || ("document" in self ? document.currentScript.src : "") || location.href;
+    if (registry[uri]) {
+      // Module is already loading or loaded.
+      return;
+    }
+    let exports = {};
+    const require = depUri => singleRequire(depUri, uri);
+    const specialDeps = {
+      module: { uri },
+      exports,
+      require
+    };
+    registry[uri] = Promise.all(depsNames.map(
+      depName => specialDeps[depName] || require(depName)
+    )).then(deps => {
+      factory(...deps);
+      return exports;
+    });
+  };
+}
+define(['./workbox-fb90b81a'], (function (workbox) { 'use strict';
+
+  importScripts();
+  self.skipWaiting();
+  workbox.clientsClaim();
+  workbox.registerRoute("/", new workbox.NetworkFirst({
+    "cacheName": "start-url",
+    plugins: [{
+      cacheWillUpdate: async ({
+        response: e
+      }) => e && "opaqueredirect" === e.type ? new Response(e.body, {
+        status: 200,
+        statusText: "OK",
+        headers: e.headers
+      }) : e
+    }]
+  }), 'GET');
+  workbox.registerRoute(/.*/i, new workbox.NetworkOnly({
+    "cacheName": "dev",
+    plugins: []
+  }), 'GET');
+  self.__WB_DISABLE_DEV_LOGS = true;
+
+}));

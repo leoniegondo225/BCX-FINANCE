@@ -12,7 +12,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  FileBarChart, FileText, CreditCard, Settings, HelpCircle,
+  BarChart2, FileText, CreditCard, Settings, HelpCircle,
   ChevronRight, LogOut, Edit3, Trash2,
 } from "lucide-react";
 import AppShell from "@/components/AppShell";
@@ -25,7 +25,7 @@ import { transactions as mockTx } from "@/lib/mock-data";
 import { formatNombre } from "@/lib/format";
 
 const LINKS = [
-  { href: "/rapports",     label: "Rapports & export PDF",  icon: FileBarChart },
+  { href: "/rapports",     label: "Rapports & export PDF",  icon: BarChart2  },
   { href: "/documents",    label: "Mes documents",          icon: FileText     },
   { href: "/score-credit", label: "Score de crédit",        icon: CreditCard   },
   { href: "#",             label: "Aide & support",         icon: HelpCircle   },

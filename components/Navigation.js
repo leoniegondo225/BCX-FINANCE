@@ -13,7 +13,7 @@ import { getAlertes } from "@/lib/localStore";
 
 // ── MENU DU BAS (mobile) — 5 boutons fixes ──────────────────
 const NAV_ITEMS = [
-  { href: "/",                   label: "Accueil",    icon: Home       },
+  { href: "/accueil",             label: "Accueil",    icon: Home       },
   { href: "/transactions",       label: "Opérations", icon: Receipt    },
   { href: "/nouvelle-operation", label: "Nouveau",    icon: PlusCircle, accent: true },
   { href: "/alertes",            label: "Alertes",    icon: Bell,       badge: true  },
@@ -25,6 +25,7 @@ const MENU_SECTIONS = [
   {
     titre: "Finance",
     items: [
+      { href: "/accueil",      label: "Tableau de bord",  icon: Home       },
       { href: "/caisse",       label: "Caisse du jour",   icon: Sun        },
       { href: "/transactions", label: "Transactions",      icon: Receipt    },
       { href: "/rapports",     label: "Rapports PDF",      icon: FileText   },
@@ -54,7 +55,7 @@ const SIDE_SECTIONS = [
   {
     titre: "Finance",
     items: [
-      { href: "/",                   label: "Tableau de bord",    icon: Home       },
+      { href: "/accueil",                label: "Tableau de bord",    icon: Home       },
       { href: "/caisse",             label: "Caisse du jour",      icon: Sun        },
       { href: "/transactions",       label: "Transactions",        icon: Receipt    },
       { href: "/nouvelle-operation", label: "Nouvelle opération",  icon: PlusCircle, accent: true },

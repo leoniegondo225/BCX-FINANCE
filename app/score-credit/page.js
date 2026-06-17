@@ -15,6 +15,8 @@
   ============================================================
 */
 
+"use client";
+
 import { History, Calendar, Wallet, Lightbulb, ShieldCheck } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import Card from "@/components/Card";

@@ -36,7 +36,7 @@ export default function PageOnboarding() {
     });
     markOnboarded();
     showToast("✅ Compte configuré ! Bienvenue sur BCX Finance", "success", 2000);
-    setTimeout(() => router.push("/"), 1000);
+    setTimeout(() => router.push("/accueil"), 1000);
   }
 
   return (
