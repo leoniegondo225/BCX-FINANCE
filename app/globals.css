@@ -1,0 +1,167 @@
+/*
+  ============================================================
+  FICHIER : globals.css
+  À QUOI ÇA SERT ?
+  C'est ici qu'on définit "l'identité visuelle" de tout le site :
+  - les couleurs de la marque BCX Finance (bleu nuit + or)
+  - les polices (Montserrat pour les titres, Inter pour le texte)
+  - les arrondis, les espacements, les animations
+
+  Une fois définies ici, on peut les utiliser PARTOUT dans le
+  code avec des classes Tailwind comme :
+    bg-primary, text-secondary, rounded-card, font-display...
+
+  Tailwind v4 utilise le bloc "@theme" pour déclarer ces valeurs
+  (pas besoin de fichier tailwind.config.js séparé).
+  ============================================================
+*/
+
+@import "tailwindcss";
+
+/* ---------------------------------------------------------
+   1. POLICES DE CARACTERES
+   Montserrat (titres) et Inter (texte) sont importees
+   localement via @fontsource dans app/layout.js (fichiers
+   inclus dans le projet, donc disponibles meme hors-ligne
+   et sans connexion internet au moment de la construction
+   du site).
+--------------------------------------------------------- */
+
+/* ---------------------------------------------------------
+   2. PALETTE DE COULEURS BCX FINANCE
+   - "primary"   = Bleu Nuit (#0D1B2A) -> boutons, header,
+                    cartes "héro"
+   - "secondary" = Or (#D4AF37) -> succès, prestige, accents
+   - "surface"   = fond général de l'application
+--------------------------------------------------------- */
+@theme {
+  /* Couleurs principales de la marque */
+  --color-primary: #0d1b2a;          /* Bleu nuit - boutons, header, cartes héro */
+  --color-primary-light: #1c3148;     /* Bleu nuit plus clair (hover) */
+  --color-on-primary: #ffffff;        /* Texte sur fond bleu nuit */
+
+  --color-secondary: #d4af37;         /* Or - badges, succès, accents premium */
+  --color-secondary-light: #fed65b;   /* Or clair - fonds de badges */
+  --color-on-secondary: #2b2300;      /* Texte sur fond or */
+
+  /* Couleurs de fond de l'application */
+  --color-background: #f6f9ff;        /* Fond général (bleu très pâle) */
+  --color-surface: #ffffff;           /* Fond des cartes */
+  --color-surface-soft: #eff4fb;      /* Fond légèrement teinté (sections) */
+  --color-surface-strong: #e4e9f0;    /* Fond un peu plus marqué (séparateurs) */
+
+  /* Couleurs de texte */
+  --color-on-surface: #171c21;        /* Texte principal (presque noir) */
+  --color-on-surface-soft: #44474c;   /* Texte secondaire (gris) */
+  --color-outline: #74777d;           /* Bordures, icônes discrètes */
+  --color-outline-soft: #c4c6cc;      /* Bordures très légères */
+
+  /* Couleurs de statut financier */
+  --color-success: #1b8a5a;           /* Revenus, montants positifs (vert) */
+  --color-success-bg: #e3f6ee;        /* Fond pour badge vert */
+  --color-danger: #ba1a1a;            /* Dépenses, montants négatifs (rouge) */
+  --color-danger-bg: #fdeaea;         /* Fond pour badge rouge */
+  --color-warning: #b8860b;           /* Alertes, "en attente" */
+  --color-warning-bg: #fff4dd;        /* Fond pour badge orange */
+  --color-info: #2563eb;              /* Informations (bleu) */
+  --color-info-bg: #e8f0fe;           /* Fond pour badge bleu */
+
+  /* Polices (importees localement via @fontsource dans layout.js) */
+  --font-display: "Montserrat", sans-serif; /* Titres et gros chiffres */
+  --font-body: "Inter", sans-serif;         /* Texte courant */
+
+  /* Arrondis utilisés partout sur le site */
+  --radius-button: 0.75rem;   /* 12px - boutons, champs de formulaire */
+  --radius-card: 1.25rem;     /* 20px - cartes */
+  --radius-card-lg: 1.5rem;   /* 24px - grandes cartes (héro) */
+  --radius-pill: 9999px;      /* badges, puces de statut */
+
+  /* Ombres douces, teintées de bleu nuit (effet "premium") */
+  --shadow-soft: 0 4px 20px rgba(13, 27, 42, 0.08);
+  --shadow-card: 0 8px 30px rgba(13, 27, 42, 0.1);
+}
+
+/* ---------------------------------------------------------
+   3. STYLES DE BASE DU SITE
+--------------------------------------------------------- */
+html,
+body {
+  background: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Les titres utilisent toujours la police "display" (Montserrat) */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+/* ---------------------------------------------------------
+   4. PETIT EFFET "VERRE" (glassmorphism)
+   Utilisé sur les cartes flottantes pour un look moderne.
+   Classe à utiliser : className="glass"
+--------------------------------------------------------- */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ---------------------------------------------------------
+   5. ANIMATION D'APPARITION DOUCE
+   Classe à utiliser : className="fade-in"
+--------------------------------------------------------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+/* ---------------------------------------------------------
+   6. ANIMATION DE PULSATION (pour le badge "Hors ligne")
+--------------------------------------------------------- */
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse-soft {
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------
+   7. BARRE DE DÉFILEMENT FINE (pour les listes longues)
+--------------------------------------------------------- */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-outline-soft);
+  border-radius: var(--radius-pill);
+}
+
+/* ---------------------------------------------------------
+   8. ZONE SÛRE EN BAS D'ÉCRAN (téléphones avec encoche)
+--------------------------------------------------------- */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
